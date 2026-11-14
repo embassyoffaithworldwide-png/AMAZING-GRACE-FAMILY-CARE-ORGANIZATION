@@ -104,41 +104,34 @@ function renderHeader() {
 
         </a>
 
+<!-- DESKTOP NAVIGATION -->
+<div class="desktop-nav">
 
-                    <!-- DESKTOP NAVIGATION -->
+    <a href="index.html">
+        Home
+    </a>
 
-                    <div class="desktop-nav">
+    <a href="about.html">
+        About
+    </a>
 
-                        <a href="index.html">
-                            Home
-                        </a>
+    <a href="ministries.html">
+        The AGFC Family
+    </a>
 
-                        <a href="about.html">
-                            About
-                        </a>
+    <a href="community-outreach.html">
+        Community Outreach
+    </a>
 
-                        <a href="ministries.html">
-                         The AGFC Family
-                        </a>
+    <a href="gallery.html">
+        Gallery
+    </a>
 
-                     <!--
-<a href="sermons.html">
-    Sermons
-</a>
+    <a href="contact.html">
+        Contact
+    </a>
 
-
-                <a href="community-outreach.html">Community Outreach</a>
-
-                        <a href="gallery.html">
-                            Gallery
-                        </a>
-
-                        <a href="contact.html">
-                            Contact
-                        </a>
-
-                    </div>
-
+</div>
 
 
 <!-- DESKTOP ACTIONS -->

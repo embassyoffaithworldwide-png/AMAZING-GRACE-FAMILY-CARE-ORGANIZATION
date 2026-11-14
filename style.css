@@ -9673,3 +9673,196 @@ body.dark .objectives-content .objectives-intro,
     background: var(--primary) !important;
     border: 1px solid var(--primary) !important;
 }
+
+/* =========================================================
+   ORGANISATIONAL OBJECTIVES — FINAL THEME OVERRIDES
+========================================================= */
+
+/* LIGHT MODE */
+html[data-theme="light"] .objectives-section {
+    background-color: #FFFFFF !important;
+}
+
+html[data-theme="light"] .objectives-section .objectives-content h2 {
+    color: #000000 !important;
+}
+
+html[data-theme="light"] .objectives-section .objectives-content .objectives-intro {
+    color: #000000 !important;
+}
+
+/* OUTREACH LINK — BLUE IN LIGHT MODE */
+html[data-theme="light"] .objectives-section .objectives-content a.outreach-link,
+html[data-theme="light"] .objectives-section .objectives-content a.outreach-link span {
+    color: blue !important;
+}
+
+html[data-theme="light"] .objectives-section .objectives-content a.outreach-link:hover,
+html[data-theme="light"] .objectives-section .objectives-content a.outreach-link:hover span {
+    color: blue !important;
+}
+
+
+/* DARK MODE */
+html[data-theme="dark"] .objectives-section {
+    background-color: #000000 !important;
+}
+
+html[data-theme="dark"] .objectives-section .objectives-content h2 {
+    color: #FFFFFF !important;
+}
+
+html[data-theme="dark"] .objectives-section .objectives-content .objectives-intro {
+    color: #FFFFFF !important;
+}
+
+html[data-theme="dark"] .objectives-section .objective-text h3 {
+    color: #FFFFFF !important;
+}
+
+html[data-theme="dark"] .objectives-section .objective-text p {
+    color: #C4C4C4 !important;
+}
+
+html[data-theme="dark"] .objectives-section .objective-number {
+    background-color: #292316 !important;
+    color: #E5BD6B !important;
+}
+
+html[data-theme="dark"] .objectives-section .objective-item {
+    border-color: #303030 !important;
+}
+
+/* OUTREACH LINK — YELLOW IN DARK MODE */
+html[data-theme="dark"] .objectives-section .objectives-content a.outreach-link,
+html[data-theme="dark"] .objectives-section .objectives-content a.outreach-link span {
+    color: #FDE047 !important;
+}
+
+/* =========================================
+   ABOUT INTRO — CLEAN SECTION LAYOUT
+========================================= */
+
+.about-intro {
+    position: relative;
+    width: 100%;
+    margin: 0 !important;
+    padding: 75px 0 !important;
+
+    background: transparent !important;
+    box-shadow: none !important;
+    border: none !important;
+
+    overflow: hidden;
+}
+
+.about-intro > .container {
+    position: relative;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-left: 24px;
+    padding-right: 24px;
+
+    background: transparent !important;
+    box-shadow: none !important;
+    border: none !important;
+}
+
+.about-intro-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 48px;
+    width: 100%;
+}
+
+.about-intro-content,
+.about-intro-image {
+    min-width: 0;
+    margin: 0 !important;
+    padding: 0;
+
+    background: transparent !important;
+    box-shadow: none !important;
+    border: none !important;
+}
+
+.about-intro-image {
+    width: 100%;
+    overflow: hidden;
+    border-radius: 16px;
+}
+
+.about-intro-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    border-radius: 16px;
+}
+
+/* =========================================
+   TABLET & MOBILE
+========================================= */
+
+@media (max-width: 768px) {
+    .about-intro {
+        padding: 55px 0 !important;
+    }
+
+    .about-intro > .container {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    .about-intro-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .about-intro-content,
+    .about-intro-image {
+        width: 100%;
+    }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+    .about-intro {
+        padding: 40px 0 !important;
+    }
+
+    .about-intro > .container {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .about-intro-grid {
+        gap: 24px;
+    }
+
+    .about-intro-image {
+        border-radius: 12px;
+    }
+
+    .about-intro-image img {
+        border-radius: 12px;
+    }
+}
+
+/* REMOVE UNWANTED OVERLAY FROM ABOUT INTRO */
+.about-intro::before,
+.about-intro::after {
+    display: none !important;
+    content: none !important;
+}
+
+.about-intro .overlay,
+.about-intro .section-overlay,
+.about-intro .background-overlay {
+    display: none !important;
+}
