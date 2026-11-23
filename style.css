@@ -9866,3 +9866,380 @@ html[data-theme="dark"] .objectives-section .objectives-content a.outreach-link 
 .about-intro .background-overlay {
     display: none !important;
 }
+
+/* =========================================================
+   EXECUTIVE BOARD - COMPACT PROFILE CARDS
+   ========================================================= */
+
+.board-image-trigger {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: none;
+    cursor: pointer;
+    background: transparent;
+}
+
+.board-image-trigger img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.board-image-trigger:hover img {
+    transform: scale(1.04);
+}
+
+.board-role {
+    margin-bottom: 12px !important;
+}
+
+/* BIOGRAPHY PREVIEW */
+
+.board-bio {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+}
+
+.board-bio.is-expanded {
+    display: block;
+}
+
+/* SEE MORE / LESS BUTTON */
+
+.board-see-more {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: #0f62fe;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+[data-theme="dark"] .board-see-more {
+    color: #ffad70;
+}
+
+.board-see-more:hover {
+    text-decoration: underline;
+}
+
+/* =========================================================
+   EXECUTIVE BOARD PROFILE MODAL
+   ========================================================= */
+
+.board-modal[hidden] {
+    display: none !important;
+}
+
+.board-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 15px;
+}
+
+.board-modal-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.82);
+    backdrop-filter: blur(6px);
+}
+
+/* MODAL CONTAINER */
+
+.board-modal-container {
+    position: relative;
+    z-index: 2;
+
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+
+    width: 100%;
+    max-width: 950px;
+    max-height: 85vh;
+
+    overflow: hidden;
+
+    border-radius: 14px;
+    background: #ffffff;
+
+    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.35);
+
+    animation: boardModalIn 0.3s ease;
+}
+
+/* DARK MODE */
+
+[data-theme="dark"] .board-modal-container {
+    background: #171717;
+    color: #ffffff;
+}
+
+/* PROFILE IMAGE */
+
+.board-modal-image {
+    min-height: 400px;
+    background: #f1f1f1;
+}
+
+.board-modal-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+}
+
+/* PROFILE INFORMATION */
+
+.board-modal-content {
+    padding: 35px 28px 25px;
+    overflow-y: auto;
+}
+
+.board-modal-content h2 {
+    margin: 0 0 8px;
+    font-size: 25px;
+    line-height: 1.2;
+    color: #171717;
+}
+
+[data-theme="dark"] .board-modal-content h2 {
+    color: #ffffff;
+}
+
+.board-modal-role {
+    margin: 0 0 14px;
+    color: #0f62fe;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+[data-theme="dark"] .board-modal-role {
+    color: #ffad70;
+}
+
+.board-modal-bio {
+    color: #555555;
+    font-size: 14px;
+    line-height: 1.65;
+    white-space: pre-line;
+}
+
+[data-theme="dark"] .board-modal-bio {
+    color: #d1d5db;
+}
+
+/* PARAGRAPH SPACING INSIDE MODAL */
+
+.board-modal-bio p {
+    margin: 0 0 10px;
+}
+
+.board-modal-bio p:last-child {
+    margin-bottom: 0;
+}
+
+/* CLOSE BUTTON */
+
+.board-modal-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 5;
+
+    width: 36px;
+    height: 36px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    border-radius: 50%;
+
+    background: #f1f1f1;
+    color: #111111;
+
+    font-size: 25px;
+    line-height: 1;
+
+    cursor: pointer;
+    transition: background 0.25s ease;
+}
+
+.board-modal-close:hover {
+    background: #e0e0e0;
+}
+
+/* ANIMATION */
+
+@keyframes boardModalIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* =========================================================
+   MOBILE MODAL
+   ========================================================= */
+
+@media (max-width: 700px) {
+
+    .board-modal {
+        padding: 10px;
+    }
+
+    .board-modal-container {
+        grid-template-columns: 1fr;
+        max-width: 480px;
+        max-height: 92vh;
+        overflow-y: auto;
+    }
+
+    .board-modal-image {
+        height: 240px;
+        min-height: 240px;
+    }
+
+    .board-modal-content {
+        padding: 18px 18px 20px;
+        overflow: visible;
+    }
+
+    .board-modal-content h2 {
+        font-size: 21px;
+        margin-bottom: 6px;
+    }
+
+    .board-modal-role {
+        margin-bottom: 10px;
+    }
+
+    .board-modal-bio {
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    .board-modal-bio p {
+        margin-bottom: 8px;
+    }
+
+    .board-modal-close {
+        top: 10px;
+        right: 10px;
+        background: rgba(255,255,255,0.95);
+    }
+
+}
+
+/* =========================================================
+   EXECUTIVE BOARD PROFILE CARD
+   ========================================================= */
+
+/* Clickable image reset */
+
+.board-image-trigger {
+    appearance: none;
+    -webkit-appearance: none;
+    border: 0;
+    outline-offset: 4px;
+    overflow: hidden;
+    cursor: pointer;
+    background: transparent;
+}
+
+/* Biography preview */
+
+.board-bio {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+}
+
+.board-bio.is-expanded {
+    display: block;
+    -webkit-line-clamp: unset;
+}
+
+/* Paragraph spacing inside biography preview */
+
+.board-bio p {
+    margin-bottom: 10px;
+}
+
+/* See More / Less */
+
+.board-see-more {
+    margin-top: 6px;
+    padding: 0;
+    border: none;
+    background: none;
+    color: #0f62fe;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+[data-theme="dark"] .board-see-more,
+.dark-theme .board-see-more {
+    color: #ffad70;
+}
+
+/* Optional role */
+
+.board-role {
+    margin-bottom: 10px;
+    line-height: 1.4;
+}
+
+/* Hidden elements */
+
+.board-see-more[hidden],
+.board-modal[hidden],
+.board-modal-role[hidden] {
+    display: none !important;
+}
+/* MAKE MODAL TEXT USE FULL AVAILABLE WIDTH */
+
+.board-modal-content {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.board-modal-content h2,
+.board-modal-role,
+.board-modal-bio {
+    display: block;
+    width: 100%;
+    max-width: none;
+    box-sizing: border-box;
+}
+
+/* Ensure biography paragraphs also occupy full width */
+
+.board-modal-bio p {
+    width: 100%;
+    max-width: none;
+    box-sizing: border-box;
+}

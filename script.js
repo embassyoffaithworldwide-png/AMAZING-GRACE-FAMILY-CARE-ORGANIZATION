@@ -1,4 +1,4 @@
-```javascript
+
 document.addEventListener("DOMContentLoaded", () => {
 
 
@@ -357,7 +357,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
 });
-```
+
 
 document.addEventListener(
     "DOMContentLoaded",
@@ -594,3 +594,142 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 });
+
+
+
+/* =========================================================
+   EXECUTIVE BOARD - PROFILE MODAL
+   ========================================================= */
+
+(function () {
+
+    console.log("Executive Board modal script loaded.");
+
+    let lastFocusedElement = null;
+
+    // OPEN MODAL
+    document.addEventListener("click", function (event) {
+
+        const button = event.target.closest(".board-see-more");
+
+        if (!button) return;
+
+        console.log("See More button clicked.");
+
+        const modal = document.getElementById("board-modal");
+
+        if (!modal) {
+            console.error("ERROR: #board-modal was not found.");
+            return;
+        }
+
+        const card = button.closest(".board-card");
+
+        if (!card) {
+            console.error("ERROR: Board card was not found.");
+            return;
+        }
+
+        const image = card.querySelector(".board-image img");
+        const name = card.querySelector(".board-content h3");
+        const role = card.querySelector(".board-role");
+        const biography = card.querySelector(".board-bio");
+
+        const modalPhoto = modal.querySelector("#board-modal-photo");
+        const modalName = modal.querySelector("#board-modal-name");
+        const modalRole = modal.querySelector("#board-modal-role");
+        const modalBio = modal.querySelector("#board-modal-bio");
+        const closeButton = modal.querySelector(".board-modal-close");
+
+        if (!image || !name || !biography ||
+            !modalPhoto || !modalName || !modalRole ||
+            !modalBio || !closeButton) {
+
+            console.error("ERROR: One or more profile elements are missing.");
+            return;
+        }
+
+        // Populate modal
+        lastFocusedElement = button;
+
+        modalPhoto.src = image.src;
+        modalPhoto.alt = image.alt;
+
+        modalName.textContent = name.textContent.trim();
+
+        if (role) {
+            modalRole.textContent = role.textContent.trim();
+            modalRole.hidden = false;
+        } else {
+            modalRole.textContent = "";
+            modalRole.hidden = true;
+        }
+
+        modalBio.innerHTML = biography.innerHTML;
+
+        // Display modal
+        modal.hidden = false;
+        modal.setAttribute("aria-hidden", "false");
+
+        document.body.style.overflow = "hidden";
+
+        closeButton.focus();
+
+        console.log("SUCCESS: Profile modal opened.");
+
+    });
+
+
+    // CLOSE MODAL
+    function closeBoardModal() {
+
+        const modal = document.getElementById("board-modal");
+
+        if (!modal || modal.hidden) return;
+
+        modal.hidden = true;
+        modal.setAttribute("aria-hidden", "true");
+
+        document.body.style.overflow = "";
+
+        const photo = modal.querySelector("#board-modal-photo");
+        const name = modal.querySelector("#board-modal-name");
+        const role = modal.querySelector("#board-modal-role");
+        const bio = modal.querySelector("#board-modal-bio");
+
+        photo.src = "";
+        name.textContent = "";
+        role.textContent = "";
+        bio.innerHTML = "";
+
+        if (lastFocusedElement) {
+            lastFocusedElement.focus();
+        }
+
+        console.log("Profile modal closed.");
+
+    }
+
+
+    // CLOSE BUTTON OR OVERLAY
+    document.addEventListener("click", function (event) {
+
+        if (event.target.closest("[data-board-close]")) {
+            closeBoardModal();
+        }
+
+    });
+
+
+    // CLOSE WITH ESCAPE KEY
+    document.addEventListener("keydown", function (event) {
+
+        const modal = document.getElementById("board-modal");
+
+        if (event.key === "Escape" && modal && !modal.hidden) {
+            closeBoardModal();
+        }
+
+    });
+
+})();
