@@ -118,11 +118,11 @@ function renderHeader() {
     <a href="ministries.html">
         The AGFC Family
     </a>
-
+  <!-- COMMUNITY OUTREACH HIDDEN 
     <a href="community-outreach.html">
         Community Outreach
     </a>
-
+-->
     <a href="gallery.html">
         Gallery
     </a>
